@@ -1,3 +1,32 @@
+// Hero typewriter
+(function initTypewriter() {
+  const el = document.querySelector('.typewriter');
+  const caret = document.querySelector('.type-caret');
+  if (!el) return;
+  const full = 'Sanjaya\nSurya\nPradana';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    el.innerHTML = full.replace(/\n/g, '<br>');
+    if (caret) caret.classList.add('is-done');
+    return;
+  }
+  el.textContent = '';
+  let i = 0;
+  function tick() {
+    const ch = full[i];
+    if (ch === '\n') el.appendChild(document.createElement('br'));
+    else el.appendChild(document.createTextNode(ch));
+    i += 1;
+    if (i < full.length) {
+      const delay = ch === '\n' ? 260 : 70 + Math.random() * 55;
+      setTimeout(tick, delay);
+    } else if (caret) {
+      setTimeout(() => caret.classList.add('is-done'), 900);
+    }
+  }
+  setTimeout(tick, 420);
+})();
+
 // Intersection Observer for scroll reveals
 const revealEls = document.querySelectorAll('.reveal');
 
@@ -5,7 +34,7 @@ if ('IntersectionObserver' in window) {
   const observerOptions = {
     root: null,
     rootMargin: '0px 0px -10% 0px',
-    threshold: 0.1
+    threshold: 0.12
   };
 
   const observer = new IntersectionObserver((entries) => {
@@ -17,12 +46,44 @@ if ('IntersectionObserver' in window) {
     });
   }, observerOptions);
 
-  revealEls.forEach(el => {
-    observer.observe(el);
+  revealEls.forEach(el => observer.observe(el));
+  // auto-reveal headings
+  const headingEls = document.querySelectorAll('h1:not(.hero-name), h2, h3, h4');
+  headingEls.forEach((h) => {
+    if (h.closest('.hero-stagger')) return;
+    if (!h.classList.contains('reveal')) h.classList.add('reveal');
+    if (![...h.classList].some(c => c.startsWith('reveal-delay-'))) {
+      const d = h.tagName === 'H2' ? 'reveal-delay-1' : h.tagName === 'H3' ? 'reveal-delay-2' : 'reveal-delay-1';
+      h.classList.add(d);
+    }
+    observer.observe(h);
+  });
+  // safety fallback: reveal anything still hidden after load
+  const revealVisibleNow = () => {
+    document.querySelectorAll('.reveal:not(.visible)').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.95) el.classList.add('visible');
+    });
+  };
+  requestAnimationFrame(revealVisibleNow);
+  window.addEventListener('load', revealVisibleNow, { once: true });
+  setTimeout(() => document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible')), 2500);
+
+  // Stagger children inside [data-reveal-stagger] containers
+  document.querySelectorAll('[data-reveal-stagger]').forEach((container) => {
+    const children = Array.from(container.children);
+    children.forEach((child, i) => {
+      if (!child.classList.contains('reveal')) child.classList.add('reveal');
+      if (![...child.classList].some(c => c.startsWith('reveal-delay-'))) {
+        child.classList.add(`reveal-delay-${Math.min((i % 8) + 1, 8)}`);
+      }
+      observer.observe(child);
+    });
   });
 } else {
-  // Fallback: show everything if IO unsupported / JS partially fails
   revealEls.forEach(el => el.classList.add('visible'));
+  document.querySelectorAll('[data-reveal-stagger] > *').forEach(el => el.classList.add('visible'));
+  document.querySelectorAll('h1, h2, h3, h4').forEach(el => el.classList.add('visible'));
 }
 
 // Dua bahasa: Indonesia & Inggris, toggle di pill navigasi
@@ -198,192 +259,6 @@ tabButtons.forEach(btn => {
   });
 });
 
-// Tilt 3D kartu profil mengikuti kursor, terpisah dari sway/drag (.badge vs .id-card)
-(function initCardTilt() {
-  const badge = document.querySelector('.badge');
-  const card = document.querySelector('.id-card');
-  const zone = document.querySelector('.hero');
-  if (!badge || !card || !zone) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (window.matchMedia('(pointer: coarse)').matches) return;
-
-  const MAX_X = 14; // rotateX
-  const MAX_Y = 18; // rotateY
-  let tx = 0, ty = 0, cx = 0, cy = 0;
-  let raf = 0;
-  let active = false;
-
-  const clamp01 = (v) => Math.min(1, Math.max(0, v));
-
-  function loop() {
-    raf = 0;
-    cx += (tx - cx) * 0.14;
-    cy += (ty - cy) * 0.14;
-    if (Math.abs(tx - cx) < 0.05) cx = tx;
-    if (Math.abs(ty - cy) < 0.05) cy = ty;
-    card.style.transform = `rotateX(${cx.toFixed(2)}deg) rotateY(${cy.toFixed(2)}deg)`;
-    if (active || Math.abs(tx - cx) > 0.01 || Math.abs(ty - cy) > 0.01) {
-      raf = requestAnimationFrame(loop);
-    } else {
-      card.style.transform = '';
-      badge.classList.remove('is-tilting');
-    }
-  }
-
-  function kick() {
-    badge.classList.add('is-tilting');
-    if (!raf) raf = requestAnimationFrame(loop);
-  }
-
-  zone.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch' || e.pointerType === 'pen' && e.buttons !== 0) return;
-    const r = card.getBoundingClientRect();
-    // Posisi kursor relatif ke tengah kartu (-0.5 .. 0.5), dengan jangkauan hero
-    const px = (e.clientX - (r.left + r.width / 2)) / Math.max(r.width * 1.6, 1);
-    const py = (e.clientY - (r.top + r.height / 2)) / Math.max(r.height * 1.2, 1);
-    const nx = Math.max(-0.5, Math.min(0.5, px));
-    const ny = Math.max(-0.5, Math.min(0.5, py));
-    ty = nx * 2 * MAX_Y;
-    tx = ny * 2 * MAX_X * -1;
-    // Glare mengikuti titik kursor di atas kartu
-    const gx = clamp01((e.clientX - r.left) / (r.width || 1)) * 100;
-    const gy = clamp01((e.clientY - r.top) / (r.height || 1)) * 100;
-    card.style.setProperty('--gx', `${gx.toFixed(1)}%`);
-    card.style.setProperty('--gy', `${gy.toFixed(1)}%`);
-    card.style.setProperty('--glare-o', '0.35');
-    active = true;
-    kick();
-  });
-
-  function reset() {
-    active = false;
-    tx = 0; ty = 0;
-    card.style.setProperty('--glare-o', '0');
-    badge.classList.remove('is-tilting');
-    // Kembali halus via transisi CSS
-    card.style.transform = '';
-  }
-
-  zone.addEventListener('pointerleave', reset);
-  document.addEventListener('mouseleave', reset);
-})();
-
-// Badge fisika: goyang pegas + terpental saat drag / kibasan kursor cepat
-(function initBadgePhysics() {
-  const badge = document.querySelector('.badge');
-  const card = document.querySelector('.id-card');
-  const lanyard = document.querySelector('.lanyard');
-  const zone = document.querySelector('.hero');
-  if (!badge || !card || !zone) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  badge.classList.add('has-physics');
-
-  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
-  let angle = 0, vel = 0;      // ayunan (derajat)
-  let bounce = 0, vBounce = 0; // pentalan vertikal (px)
-  let dragging = false;
-  let dragX = 0, dragY = 0;
-  let flickX = 0, flickY = 0;  // kecepatan lepas drag
-  let startX = 0, startY = 0;
-  let t0 = performance.now();
-
-  function frame(now) {
-    const t = (now - t0) / 1000;
-    if (dragging) {
-      // Ikuti jari/kursor saat drag, catat kecepatan untuk lemparan
-      const targetA = clamp(dragX * 0.09, -28, 28);
-      const prev = angle;
-      angle += (targetA - angle) * 0.45;
-      const instV = (angle - prev) * 60 / 16.7;
-      flickX = flickX * 0.8 + instV * 0.2;
-      const targetY = clamp(dragY * 0.25, -14, 46);
-      vBounce = (targetY - bounce) * 0.35;
-      bounce += vBounce;
-      flickY = clamp(dragY * 0.06, -6, 8);
-    } else {
-      // Pegas teredam menuju sway lembut â†’ efek goyang setelah digerakkan
-      const sway = Math.sin(t * 1.15) * 1.5;
-      const acc = (sway - angle) * 0.0085 - vel * 0.028;
-      vel += acc;
-      angle += vel;
-      const accY = (0 - bounce) * 0.055 - vBounce * 0.16;
-      vBounce += accY;
-      bounce += vBounce;
-      flickX *= 0.95;
-    }
-    badge.style.transform = `rotate(${angle.toFixed(2)}deg) translateY(${bounce.toFixed(1)}px)`;
-    if (lanyard) {
-      const stretch = clamp(1 + bounce * 0.0022 + Math.abs(vel) * 0.003, 0.94, 1.14);
-      lanyard.style.transform = `scaleY(${stretch.toFixed(3)})`;
-    }
-    // Kilau mengikuti ayunan
-    const shineX = clamp(-70 + (angle + 28) * (140 / 56), -70, 70);
-    card.style.setProperty('--shine-x', `${shineX.toFixed(1)}%`);
-    if (!dragging && Math.abs(card.style.getPropertyValue('--shine-o') || 0) > 0) {
-      card.style.setProperty('--shine-o', Math.max(0, Math.abs(vel) / 6).toFixed(2));
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-
-  // --- Drag / lempar: lepas dengan kecepatan â†’ memantul lalu bergoyang ---
-  function onMove(e) {
-    if (!dragging) return;
-    dragX = e.clientX - startX;
-    dragY = e.clientY - startY;
-    card.style.setProperty('--shine-x', `${clamp(-70 + (dragX + 110) * (140 / 220), -70, 70).toFixed(1)}%`);
-    card.style.setProperty('--shine-o', clamp(Math.abs(dragX) / 140 + 0.3, 0, 1).toFixed(2));
-  }
-  function endDrag() {
-    if (!dragging) return;
-    dragging = false;
-    badge.classList.remove('is-dragging');
-    // Suntik kecepatan terakhir supaya terpental
-    vel += clamp(flickX * 0.12, -4.5, 4.5);
-    vBounce += clamp(flickY, -5, 6);
-    window.removeEventListener('pointermove', onMove);
-    window.removeEventListener('pointerup', endDrag);
-    window.removeEventListener('pointercancel', endDrag);
-    window.setTimeout(() => card.style.setProperty('--shine-o', '0'), 450);
-  }
-  card.addEventListener('pointerdown', (e) => {
-    dragging = true;
-    startX = e.clientX; startY = e.clientY;
-    dragX = 0; dragY = 0; flickX = 0; flickY = 0;
-    badge.classList.add('is-dragging');
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', endDrag);
-    window.addEventListener('pointercancel', endDrag);
-    e.preventDefault();
-  });
-
-  // --- Kibasan kursor cepat di dekat kartu â†’ terpental tanpa perlu drag ---
-  let lastX = 0, lastY = 0, lastT = 0, coolUntil = 0;
-  zone.addEventListener('pointermove', (e) => {
-    if (dragging || e.pointerType === 'touch') return;
-    const now = performance.now();
-    const dt = Math.max(now - lastT, 1);
-    const vx = (e.clientX - lastX) / dt; // px per ms
-    const vy = (e.clientY - lastY) / dt;
-    lastX = e.clientX; lastY = e.clientY; lastT = now;
-    if (now < coolUntil) return;
-    const speed = Math.hypot(vx, vy);
-    if (speed < 1.6) return; // hanya kursor cepat
-    const r = card.getBoundingClientRect();
-    const m = 110; // radius pengaruh di sekitar kartu
-    const near = e.clientX > r.left - m && e.clientX < r.right + m &&
-                 e.clientY > r.top - m && e.clientY < r.bottom + m;
-    if (!near) return;
-    coolUntil = now + 140;
-    // Dorong searah gerakan kursor + pentalan vertikal
-    vel += clamp(vx * 1.35, -5.5, 5.5);
-    vBounce += clamp(Math.abs(vy) * 2.2 + speed * 0.9, 0, 7) * (vy >= 0 ? 1 : -0.6);
-    card.style.setProperty('--shine-o', '0.7');
-    window.setTimeout(() => { if (!dragging) card.style.setProperty('--shine-o', '0'); }, 400);
-  }, { passive: true });
-})();
-
 // Deskripsi per keahlian, satu panel, diganti sesuai tombol yang dipilih
 (function initSkills() {
   const buttons = document.querySelectorAll('.skill-item[data-skill]');
@@ -396,7 +271,7 @@ tabButtons.forEach(btn => {
 
   const INFO = {
     html: { name: 'HTML & CSS', id: { level: 'Terampil', desc: 'Menulis struktur semantik yang rapi dan stylesheet yang mudah dirawat, termasuk layout flexbox/grid dan halaman yang tetap rapi di layar HP.', use: 'halaman login, dashboard rekap, dan seluruh tampilan portfolio ini.' }, en: { level: 'Proficient', desc: 'Writing clean semantic structure and maintainable stylesheets, including flexbox/grid layout and pages that stay tidy on small screens.', use: 'the login page, the recap dashboard, and this whole portfolio.' } },
-    js: { name: 'JavaScript (ES6+)', id: { level: 'Terampil', desc: 'Mengolah DOM, fetch data, dan modul ES6 untuk interaksi seperti tab portfolio, validasi form, dan modal notifikasi.', use: 'tab Projects/Sertifikat, modal, dan badge interaktif di hero.' }, en: { level: 'Proficient', desc: 'DOM manipulation, fetching data, and ES6 modules for interactions like portfolio tabs, form validation, and notification modals.', use: 'the Projects/Certificates tabs, modals, and the interactive hero badge.' } },
+    js: { name: 'JavaScript (ES6+)', id: { level: 'Terampil', desc: 'Mengolah DOM, fetch data, dan modul ES6 untuk interaksi seperti tab portfolio, validasi form, dan modal notifikasi.', use: 'tab Projects/Sertifikat dan modal.' }, en: { level: 'Proficient', desc: 'DOM manipulation, fetching data, and ES6 modules for interactions like portfolio tabs, form validation, and notification modals.', use: 'the Projects/Certificates tabs and modals.' } },
     ts: { name: 'TypeScript Dasar', id: { level: 'Dasar', desc: 'Memahami tipe dasar, interface, dan type untuk props agar kesalahan operands tertangkap sebelum dijalankan.', use: 'mencoba menulis ulang komponen kecil React dengan aman.' }, en: { level: 'Basic', desc: 'Understanding basic types, interfaces, and prop typing so operand errors are caught before the code runs.', use: 'safely rewriting small React components.' } },
     react: { name: 'React.js', id: { level: 'Menengah', desc: 'Membangun UI dari komponen, mengatur state dengan hooks, dan mengambil data API dengan loading dan error yang jelas.', use: 'latihan aplikasi daftar tugas dan halaman dinamis.' }, en: { level: 'Intermediate', desc: 'Building UIs from components, managing state with hooks, and fetching API data with clear loading and error states.', use: 'to-do list practice apps and dynamic pages.' } },
     node: { name: 'Node.js & Express', id: { level: 'Menengah', desc: 'Menyusun server kecil dengan routing, middleware, dan autentikasi JWT, lalu mengujinya lewat Postman sebelum disambung ke aplikasi.', use: 'Task Management API di daftar proyek.' }, en: { level: 'Intermediate', desc: 'Setting up small servers with routing, middleware, and JWT auth, then testing through Postman before wiring into an app.', use: 'the Task Management API in the projects list.' } },
@@ -685,6 +560,36 @@ tabButtons.forEach(btn => {
     card.addEventListener('pointerleave', () => card.style.setProperty('--spot-o', '0'));
   });
 
+  // Tech tiles: glow mengikuti kursor + tilt halus
+  document.querySelectorAll('.tech-tile').forEach((tile) => {
+    let raf = 0, tx = 0, ty = 0, cx = 0, cy = 0, hovering = false;
+    const max = 6;
+    function loop() {
+      raf = 0;
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      tile.style.setProperty('--tx', `${cx.toFixed(2)}px`);
+      tile.style.setProperty('--ty', `${cy.toFixed(2)}px`);
+      if (hovering || Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1) raf = requestAnimationFrame(loop);
+      else { tile.style.setProperty('--tx', '0px'); tile.style.setProperty('--ty', '0px'); }
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+    tile.addEventListener('pointermove', (e) => {
+      const r = tile.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      tile.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+      tile.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+      tx = (px - 0.5) * max;
+      ty = (py - 0.5) * max;
+      hovering = true;
+      kick();
+    }, { passive: true });
+    tile.addEventListener('pointerleave', () => { hovering = false; tx = 0; ty = 0; kick(); });
+    tile.addEventListener('focus', () => { tile.style.setProperty('--gx', '50%'); tile.style.setProperty('--gy', '35%'); });
+    tile.addEventListener('blur', () => { hovering = false; tx = 0; ty = 0; kick(); });
+  });
+
   // Tombol magnetis: bergeser halus mengikuti kursor di dekatnya
   const strength = 0.18, maxShift = 5;
   document.querySelectorAll('.btn, .bar-cta, .project-more').forEach((el) => {
@@ -693,11 +598,11 @@ tabButtons.forEach(btn => {
       raf = 0;
       cx += (tx - cx) * 0.2;
       cy += (ty - cy) * 0.2;
-      el.style.transform = `translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px)`;
+      el.style.translate = `${cx.toFixed(2)}px ${cy.toFixed(2)}px`;
       if (hovering || Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1) {
         raf = requestAnimationFrame(loop);
       } else {
-        el.style.transform = '';
+        el.style.translate = '';
       }
     }
     function kick() { if (!raf) raf = requestAnimationFrame(loop); }

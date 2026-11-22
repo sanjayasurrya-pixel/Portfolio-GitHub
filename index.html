@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <noscript>
-    <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
+    <style>.reveal, .hero-stagger > * { opacity: 1 !important; transform: none !important; translate: none !important; filter: none !important; clip-path: none !important; letter-spacing: normal !important; animation: none !important; }</style>
   </noscript>
 </head>
 <body>
@@ -40,17 +40,17 @@
     <!-- Hero -->
     <section class="hero" id="home" aria-labelledby="hero-name">
       <div class="container">
-        <div class="hero-content hero-split">
-          <div class="hero-text">
+        <div class="hero-content hero-layout">
+          <div class="hero-text hero-stagger">
             <p class="hero-greeting" data-i18n="hero_greeting">Halo, saya Sanjaya, Junior Programmer</p>
-            <h1 id="hero-name" class="hero-name">
-              Sanjaya Surya<br>Pradana
+            <h1 id="hero-name" class="hero-name" aria-label="Sanjaya Surya Pradana">
+              <span class="typewriter" aria-hidden="true">Sanjaya<br>Surya<br>Pradana</span><span class="type-caret" aria-hidden="true"></span>
             </h1>
             <p class="hero-tagline" data-i18n="hero_tagline">
               Siswa SMKN 1 Kepanjen jurusan RPL.
               Saya membangun aplikasi web yang rapi dan mudah dipakai, dan siap belajar cepat di tim.
             </p>
-            <p class="hero-meta" data-i18n="hero_meta">Junior Programmer  ·  Malang, Jawa Timur</p>
+            <p class="hero-meta" data-i18n="hero_meta">Junior Programmer  A���  Malang, Jawa Timur</p>
             <div class="hero-actions">
               <a href="assets/CV SANJAYA SURYA PRADANA XI RPL 1.pdf" class="btn btn-primary" download>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -65,12 +65,36 @@
               </a>
             </div>
           </div>
-          <div class="badge" role="img" aria-label="Kartu identitas Sanjaya Surya Pradana">
-            <div class="lanyard" aria-hidden="true"><span>SSP · 2026 · SSP · 2026</span></div>
-            <div class="badge-clip" aria-hidden="true"><i class="ring"></i><i class="hook"></i></div>
-            <div class="id-card">
-              <img src="images/profile.jpeg" alt="Foto profil Sanjaya Surya Pradana" width="600" height="760">
+          <div class="hero-visual reveal reveal-delay-2" aria-label="Teknologi yang digunakan">
+            <div class="tech-orbit">
+              <div class="tech-tile tech-core" tabindex="0" role="img" aria-label="HTML5" style="--size:120px;--x:4%;--y:8%;--r:-8deg;--float-delay:0s;--float-x:-7px;--float-y:-16px;--dur:8.8s;--logo:url('images/HTML5.png');--shine-delay:0s;--shine-dur:5.4s;">
+                <span class="tech-float"><img src="images/HTML5.png" alt="" width="120" height="120" loading="eager"></span>
+              </div>
+              <div class="tech-tile tech-core" tabindex="0" role="img" aria-label="CSS3" style="--size:96px;--x:66%;--y:6%;--r:10deg;--float-delay:-2.6s;--float-x:8px;--float-y:-14px;--dur:9.4s;--logo:url('images/CSS3.png');--shine-delay:-1.8s;--shine-dur:5.8s;">
+                <span class="tech-float"><img src="images/CSS3.png" alt="" width="96" height="96" loading="eager"></span>
+              </div>
+              <div class="tech-tile tech-core" tabindex="0" role="img" aria-label="JavaScript" style="--size:108px;--x:56%;--y:56%;--r:-5deg;--float-delay:-4.4s;--float-x:-8px;--float-y:-18px;--dur:9s;--logo:url('images/JavaScript.png');--shine-delay:-3.5s;--shine-dur:5.1s;">
+                <span class="tech-float"><img src="images/JavaScript.png" alt="" width="108" height="108" loading="eager"></span>
+              </div>
+
+              <div class="tech-tile tech-mini" tabindex="0" role="img" aria-label="VS Code" style="--size:46px;--x:46%;--y:10%;--r:12deg;--float-delay:-1.4s;--float-x:5px;--float-y:-11px;--dur:7.6s;--logo:url('images/Visual%20Studio%20Code%20(VS%20Code).png');--shine-delay:-2.7s;--shine-dur:6s;">
+                <span class="tech-float"><img src="images/Visual%20Studio%20Code%20(VS%20Code).png" alt="" width="46" height="46" loading="eager"></span>
+              </div>
+              <div class="tech-tile tech-mini" tabindex="0" role="img" aria-label="PHP" style="--size:42px;--x:10%;--y:66%;--r:-12deg;--float-delay:-3.6s;--float-x:-5px;--float-y:-10px;--dur:8s;--logo:url('images/PHP.png');--shine-delay:-0.9s;--shine-dur:6.2s;">
+                <span class="tech-float"><img src="images/PHP.png" alt="" width="42" height="42" loading="eager"></span>
+              </div>
+              <div class="tech-tile tech-mini" tabindex="0" role="img" aria-label="Laravel" style="--size:40px;--x:86%;--y:42%;--r:8deg;--float-delay:-5.4s;--float-x:6px;--float-y:-12px;--dur:7.8s;--logo:url('images/Laravel%20(1).png');--shine-delay:-4.4s;--shine-dur:5.6s;">
+                <span class="tech-float"><img src="images/Laravel%20(1).png" alt="" width="40" height="40" loading="eager"></span>
+              </div>
+              <div class="tech-tile tech-mini" tabindex="0" role="img" aria-label="GitHub" style="--size:44px;--x:34%;--y:76%;--r:-8deg;--float-delay:-2.9s;--float-x:-5px;--float-y:-11px;--dur:8.2s;--logo:url('images/GitHub.png');--shine-delay:-2.1s;--shine-dur:6.5s;">
+                <span class="tech-float"><img src="images/GitHub.png" alt="" width="44" height="44" loading="eager"></span>
+              </div>
+              <div class="tech-tile tech-mini" tabindex="0" role="img" aria-label="React" style="--size:40px;--x:78%;--y:78%;--r:11deg;--float-delay:-6.2s;--float-x:5px;--float-y:-10px;--dur:7.4s;--logo:url('images/React.png');--shine-delay:-5.2s;--shine-dur:5.3s;">
+                <span class="tech-float"><img src="images/React.png" alt="" width="40" height="40" loading="eager"></span>
+              </div>
             </div>
+          </div>
+        </div>
           </div>
         </div>
         <div class="hero-scroll" aria-hidden="true">
@@ -84,6 +108,10 @@
 
     <!-- About -->
     <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-decor" aria-hidden="true">
+        <img class="decor-logo" src="images/PHP.png" alt="" style="--size:78px;--x-right:-12px;--y:36px;--r:10deg;--opacity:0.8;--dur:11s;--dx:-14px;--dy:18px;--dr:-14deg;">
+        <img class="decor-logo" src="images/React.png" alt="" style="--size:58px;--x:3%;--y-bottom:24px;--r:-12deg;--opacity:0.8;--dur:9.5s;--dx:12px;--dy:-16px;--dr:14deg;--delay:-3s;">
+      </div>
       <div class="container">
         <header class="section-header reveal">
           <span class="section-label" data-i18n="sec_profile">Profil</span>
@@ -101,9 +129,12 @@
               Saat ini saya mencari kesempatan sebagai Junior Programmer untuk mulai karier dan terus berkembang.
             </p>
           </div>
-          <img class="profile-photo" src="images/profilecircle.png" alt="Foto profil Sanjaya Surya Pradana" width="360" height="360">
+          <div class="profile-photo-wrap reveal reveal-delay-2">
+            <span class="profile-ring" aria-hidden="true"></span>
+            <img class="profile-photo" src="images/profilecircle.png" alt="Foto profil Sanjaya Surya Pradana" width="360" height="360">
+          </div>
         </div>
-        <div class="about-highlights reveal reveal-delay-2">
+        <div class="about-highlights reveal reveal-delay-2" data-reveal-stagger>
           <div class="highlight">
             <span class="highlight-label" data-i18n="hl_edu_l">Pendidikan</span>
             <span class="highlight-value">SMKN 1 Kepanjen, RPL</span>
@@ -126,12 +157,16 @@
 
     <!-- Skills -->
     <section class="section" aria-labelledby="skills-title">
+      <div class="section-decor" aria-hidden="true">
+        <img class="decor-logo" src="images/Laravel%20(1).png" alt="" style="--size:72px;--x-right:3%;--y:24px;--r:-8deg;--opacity:0.8;--dur:10.5s;--dx:-12px;--dy:16px;--dr:12deg;">
+        <img class="decor-logo" src="images/Tailwind%20CSS.png" alt="" style="--size:54px;--x:-10px;--y-bottom:40px;--r:14deg;--opacity:0.8;--dur:9s;--dx:14px;--dy:-14px;--dr:-14deg;--delay:-2s;">
+      </div>
       <div class="container">
         <header class="section-header reveal">
           <span class="section-label" data-i18n="sec_skills">Keahlian</span>
           <h2 id="skills-title" class="section-title display-font" data-i18n="skills_title">Teknologi & Tools</h2>
         </header>
-        <ul class="skills-list" role="list" aria-label="Pilih keahlian untuk melihat deskripsi">
+        <ul class="skills-list" role="list" aria-label="Pilih keahlian untuk melihat deskripsi" data-reveal-stagger>
           <li><button type="button" class="skill-item reveal reveal-delay-1 is-active" data-skill="html" aria-pressed="true">HTML & CSS</button></li>
           <li><button type="button" class="skill-item reveal reveal-delay-2" data-skill="js" aria-pressed="false">JavaScript (ES6+)</button></li>
           <li><button type="button" class="skill-item reveal reveal-delay-3" data-skill="ts" aria-pressed="false">TypeScript Dasar</button></li>
@@ -158,6 +193,10 @@
 
     <!-- Portfolio Showcase -->
     <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="section-decor" aria-hidden="true">
+        <img class="decor-logo" src="images/Node.js.png" alt="" style="--size:70px;--x-right:-14px;--y:60px;--r:12deg;--opacity:0.8;--dur:11.5s;--dx:-14px;--dy:12px;--dr:-14deg;">
+        <img class="decor-logo" src="images/Bootstrap.png" alt="" style="--size:74px;--x-right:8%;--y-bottom:36px;--r:-10deg;--opacity:0.8;--dur:10s;--dx:-12px;--dy:-16px;--dr:12deg;--delay:-4s;">
+      </div>
       <div class="container">
         <header class="section-header reveal">
           <span class="section-label" data-i18n="sec_portfolio">Portofolio</span>
@@ -190,7 +229,7 @@
         <div class="tab-panels">
           <!-- Projects Panel -->
           <div id="panel-projects" class="tab-panel active" role="tabpanel" aria-labelledby="tab-projects">
-            <div class="projects-grid">
+            <div class="projects-grid" data-reveal-stagger>
               <article class="project-card reveal reveal-delay-1" data-project="login">
                 <div class="project-image" data-fallback="Halaman Login">
                   <img src="images/Login%20Page.png" alt="Halaman login dengan kartu kaca dan latar cokelat" loading="lazy" width="800" height="500" onerror="this.style.display='none'">
@@ -366,6 +405,10 @@
 
     <!-- Contact -->
     <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="section-decor" aria-hidden="true">
+        <img class="decor-logo" src="images/GitHub.png" alt="" style="--size:70px;--x-right:-10px;--y:48px;--r:-14deg;--opacity:0.8;--dur:11s;--dx:-14px;--dy:16px;--dr:14deg;">
+        <img class="decor-logo" src="images/Python.png" alt="" style="--size:68px;--x:4%;--y-bottom:32px;--r:9deg;--opacity:0.8;--dur:9.5s;--dx:12px;--dy:-14px;--dr:-12deg;--delay:-2.5s;">
+      </div>
       <div class="container">
         <header class="section-header reveal">
           <span class="section-label" data-i18n="sec_contact">Kontak</span>
@@ -391,7 +434,7 @@
               </div>
               <button type="submit" class="btn btn-primary form-submit" data-i18n="form_submit">Kirim pesan</button>
             </form>
-            <div class="contact-links" aria-label="Akun kontak">
+            <div class="contact-links" aria-label="Akun kontak" data-reveal-stagger>
               <p class="contact-links-heading" data-i18n="contact_links_heading">Atau temui saya di</p>
               <a href="mailto:sanjaya.surya.pradana@email.com" class="contact-link" aria-label="Email">
                 <span class="contact-link-icon" aria-hidden="true">
@@ -464,12 +507,12 @@
 
   <footer class="footer" role="contentinfo">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col footer-brand">
+      <div class="footer-grid" data-reveal-stagger>
+        <div class="footer-col footer-brand reveal reveal-delay-1">
           <p class="footer-name">Sanjaya Surya Pradana</p>
           <p class="footer-summary" data-i18n="footer_summary">Siswa SMKN 1 Kepanjen jurusan RPL. Membangun aplikasi web yang rapi, mudah dipakai, dan siap belajar di tiap proyek.</p>
         </div>
-        <div class="footer-col">
+        <div class="footer-col reveal reveal-delay-2">
           <p class="footer-heading" data-i18n="footer_nav">Navigasi</p>
           <nav class="footer-links" aria-label="Navigasi footer">
             <a href="#home" class="footer-link" data-i18n="nav_home">Beranda</a>
@@ -478,7 +521,7 @@
             <a href="#contact" class="footer-link" data-i18n="nav_contact">Kontak</a>
           </nav>
         </div>
-        <div class="footer-col">
+        <div class="footer-col reveal reveal-delay-3">
           <p class="footer-heading" data-i18n="footer_projects">Proyek</p>
           <nav class="footer-links" aria-label="Proyek">
             <a href="#portfolio" class="footer-link" data-i18n="pr_title_login">Halaman Login</a>
@@ -487,7 +530,7 @@
             <a href="#portfolio" class="footer-link" data-i18n="pr_title_task">Atlas Tata Surya</a>
           </nav>
         </div>
-        <div class="footer-col">
+        <div class="footer-col reveal reveal-delay-4">
           <p class="footer-heading" data-i18n="footer_contact">Kontak</p>
           <nav class="footer-links" aria-label="Kontak">
             <a href="mailto:sanjaya.surya.pradana@email.com" class="footer-link">Email</a>
@@ -497,7 +540,7 @@
           </nav>
         </div>
       </div>
-      <div class="footer-bottom">
+      <div class="footer-bottom reveal reveal-delay-4">
         <p class="footer-copy">&copy; 2026 Sanjaya Surya Pradana</p>
         <a href="#home" class="footer-top" data-i18n="footer_top">Ke atas</a>
       </div>
