@@ -527,7 +527,7 @@ tabButtons.forEach(btn => {
   }
 })();
 
-// Contact form: kirim langsung ke email via FormSubmit (tanpa Outlook/mail client)
+// Contact form: kirim langsung ke email via Web3Forms (tanpa Outlook/mail client)
 (function initContactForm() {
   const form = document.getElementById('contact-form');
   const status = document.getElementById('form-status');
@@ -546,7 +546,7 @@ tabButtons.forEach(btn => {
         headers: { 'Accept': 'application/json' }
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.success === 'false' || data.success === false) throw new Error('send-failed');
+      if (!res.ok || data.success !== true) throw new Error('send-failed');
       form.reset();
       status.textContent = t('form_success');
       status.className = 'form-status is-success';

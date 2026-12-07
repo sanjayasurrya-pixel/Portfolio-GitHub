@@ -419,21 +419,22 @@
             Saya terbuka untuk menjawab berbagai pertanyaan.
           </p>
           <div class="contact-layout">
-            <form class="contact-form" id="contact-form" action="https://formsubmit.co/ajax/sanjayasurrya@gmail.com" method="POST">
-              <input type="hidden" name="_subject" value="Pesan baru dari portfolio">
-              <input type="hidden" name="_captcha" value="false">
-              <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="25e3440e-782c-4419-bdd7-304f5f8b17cf">
+              <input type="hidden" name="subject" value="Pesan baru dari portfolio">
+              <input type="hidden" name="from_name" value="Portfolio Website">
+              <input type="checkbox" name="botcheck" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
               <div class="form-field">
                 <label class="form-label" for="contact-name" data-i18n="form_name">Nama</label>
-                <input class="form-input" type="text" id="contact-name" name="Nama" autocomplete="name" placeholder="Tulis nama lengkap Anda" data-i18n-ph="ph_name" required>
+                <input class="form-input" type="text" id="contact-name" name="name" autocomplete="name" placeholder="Tulis nama lengkap Anda" data-i18n-ph="ph_name" required>
               </div>
               <div class="form-field">
                 <label class="form-label" for="contact-email" data-i18n="form_email">Email</label>
-                <input class="form-input" type="email" id="contact-email" name="Email" autocomplete="email" placeholder="nama@email.com" data-i18n-ph="ph_email" required>
+                <input class="form-input" type="email" id="contact-email" name="email" autocomplete="email" placeholder="nama@email.com" data-i18n-ph="ph_email" required>
               </div>
               <div class="form-field">
                 <label class="form-label" for="contact-message" data-i18n="form_message">Pesan</label>
-                <textarea class="form-input form-textarea" id="contact-message" name="Pesan" rows="5" placeholder="Ceritakan keperluan Anda, misalnya tawaran kerja, magang, atau kolaborasi proyek. Jangan lupa sertakan cara menghubungi Anda kembali." data-i18n-ph="ph_message" required></textarea>
+                <textarea class="form-input form-textarea" id="contact-message" name="message" rows="5" placeholder="Ceritakan keperluan Anda, misalnya tawaran kerja, magang, atau kolaborasi proyek. Jangan lupa sertakan cara menghubungi Anda kembali." data-i18n-ph="ph_message" required></textarea>
               </div>
               <button type="submit" class="btn btn-primary form-submit" data-i18n="form_submit">Kirim pesan</button>
               <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
