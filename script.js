@@ -111,6 +111,7 @@ const I18N = {
     sec_contact: 'Kontak', contact_title: 'Mari Terhubung',
     contact_text: 'Saya terbuka untuk menjawab berbagai pertanyaan.',
     form_name: 'Nama', form_email: 'Email', form_message: 'Pesan', form_submit: 'Kirim pesan',
+    form_sending: 'Mengirim...', form_success: 'Pesan terkirim. Saya akan membalas ke email Anda.', form_error: 'Pesan belum terkirim. Coba lagi atau kirim lewat email.',
     ph_name: 'Tulis nama lengkap Anda', ph_email: 'nama@email.com',
     ph_message: 'Ceritakan keperluan Anda, misalnya tawaran kerja, magang, atau kolaborasi proyek. Jangan lupa sertakan cara menghubungi Anda kembali.',
     contact_links_heading: 'Atau temui saya di',
@@ -141,6 +142,7 @@ const I18N = {
     sec_contact: 'Contact', contact_title: "Let's Connect",
     contact_text: "I'm happy to answer any questions you have.",
     form_name: 'Name', form_email: 'Email', form_message: 'Message', form_submit: 'Send message',
+    form_sending: 'Sending...', form_success: 'Message sent. I will reply to your email.', form_error: 'Message not sent. Please try again or send an email.',
     ph_name: 'Your full name', ph_email: 'name@email.com',
     ph_message: "Tell me what you need, a job offer, internship, or project collaboration. Don't forget to include how I can reach you back.",
     contact_links_heading: 'Or find me on',
@@ -523,6 +525,38 @@ tabButtons.forEach(btn => {
     }, { rootMargin: '-20% 0px -60% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] });
     pairs.forEach(({ section }) => observer.observe(section));
   }
+})();
+
+// Contact form: kirim langsung ke email via FormSubmit (tanpa Outlook/mail client)
+(function initContactForm() {
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  if (!form || !status) return;
+  const submitBtn = form.querySelector('[type="submit"]');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    status.textContent = t('form_sending');
+    status.className = 'form-status';
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = t('form_sending'); }
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === 'false' || data.success === false) throw new Error('send-failed');
+      form.reset();
+      status.textContent = t('form_success');
+      status.className = 'form-status is-success';
+    } catch {
+      status.textContent = t('form_error');
+      status.className = 'form-status is-error';
+    } finally {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = t('form_submit'); }
+    }
+  });
 })();
 
 // Efek interaktif ringan: progres scroll, sorotan kartu, tombol magnetis
